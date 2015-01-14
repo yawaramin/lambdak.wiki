@@ -92,8 +92,13 @@ factorial = given(lambda n, acc = 1:
 Remember, the function that `given_` takes as its `k` argument doesn't
 necessarily need to take any arguments. So passing in a simple `lambda:
 ...` expression is fine. Or, if you like using the `functools` module,
-you could have also said `given_(functools.partial(factorial.k, n - 1, n
-* acc))`. Matter of preference.
+you could have also said:
+
+```python
+given_(functools.partial(factorial.k, n - 1, n * acc))
+```
+
+Matter of preference.
 
 So as you can see, a nice property of the lambdak system is that you can
 easily use it to write unlimited tail-recursive functions.
