@@ -31,21 +31,27 @@ typing with whatever you specify. For example, I have the following in
 my vimrc:
 
 ```VimL
-autocmd Filetype python iabbrev \ lambda
-autocmd Filetype python iabbrev (\ (lambda
-autocmd Filetype python iabbrev {\ { lambda
-autocmd Filetype python iabbrev [\ [ lambda
+autocmd Filetype python iabbrev <buffer> \ <BS>lambda
 ```
 
 Whenever I type the `\` (backslash) character in Python source code, Vim
-will now automatically replace it with the keyword `lambda`.
+will now automatically backspace one character, and then put in the word
+`lambda`.
+
+Let me explain the reasoning behind the backspace. When you type
+something like `(\`, Vim won't see that as a candidate for replacement,
+because it's not a single backslash character by itself,
+and so won't replace it. But if you type a space and _then_ a backslash
+character, and then another space or some punctuation, then Vim _will_
+replace that. So having an extra space helps Vim to recognise the
+character to be replaced, but we still want to get rid of the space.
 
 Benefits:
 
-  - Lambdas are now just a single character to type.
+  - Lambdas are now just a single (or two) character(s) to type.
 
-  - The character is the same as the one I use in Haskell, so easier for
-    muscle memory.
+  - The main character is the same as the one I use in Haskell, so
+    easier for muscle memory.
 
 Drawbacks:
 
@@ -56,3 +62,4 @@ Drawbacks:
 
 Given how much I use the `lambda` keyword, and how little the backslash
 character, this is a great trade-off for me. YMMV.
+
